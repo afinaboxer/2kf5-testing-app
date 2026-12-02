@@ -1,8 +1,8 @@
-import { Link, useParams } from 'react-router';
+import { Link, useParams, useNavigate } from 'react-router';
 import { PageTitle } from '../components/PageTitle';
 import styled from '@emotion/styled';
 
-
+// --- СТИЛИ ДЛЯ СПИСКА ТЕСТОВ ---
 const TestList = styled.ul`
   list-style: none;
   padding: 0;
@@ -27,6 +27,7 @@ const TestLink = styled(Link)`
   }
 `;
 
+// --- СТИЛИ ДЛЯ СТРАНИЦЫ ТЕСТА ---
 const TestHeader = styled.div`
   display: flex;
   align-items: center;
@@ -61,7 +62,25 @@ const TestDescription = styled.p`
   max-width: 800px;
 `;
 
+const FinishButton = styled.button`
+  margin-top: 30px;
+  padding: 12px 24px;
+  background-color: #0e73f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
 
+  &:hover {
+    background-color: #0b5ed7;
+  }
+`;
+
+
+// --- КОМПОНЕНТ 1: СПИСОК ТЕСТОВ ---
 export function TestsPage() {
   const tests = [
     { id: 1, name: 'JavaScript' },
@@ -88,9 +107,14 @@ export function TestsPage() {
   );
 }
 
-
+// --- КОМПОНЕНТ 2: СТРАНИЦА КОНКРЕТНОГО ТЕСТА ---
 export function TestPage() {
   const { id } = useParams(); 
+  const navigate = useNavigate();
+
+  function handleTestFinish() {
+    navigate(`/student/tests/${id}/result`, { replace: true });
+  }
 
   return (
     <section>
@@ -100,8 +124,10 @@ export function TestPage() {
       </TestHeader>
       
       <TestDescription>
-        Описание тестирования длинный текст 
+        Описание тестирования длинный текст
       </TestDescription>
+
+      <FinishButton onClick={handleTestFinish}>Завершить тест</FinishButton>
     </section>
   );
 }
