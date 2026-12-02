@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Role } from '../types';
 import styled from '@emotion/styled';
+import type { Role } from '../types';
 
 const LoginWrapper = styled.div`
   display: flex;

@@ -9,13 +9,15 @@ import { TestPage, TestsPage } from './pages/TestsPage';
 import { ResultPage } from './pages/ResultPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { LoginPage } from './pages/LoginPage';
-import { AuthUser, Role } from './types';
+import type { AuthUser, Role } from './types';
+
 
 export function App() {
+  // Шаг 1: Состояние пользователя и проверки
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isChecking, setIsChecking] = useState(true);
 
-  // Восстановление сессии
+  // Шаг 1: Восстановление из localStorage при загрузке
   useEffect(() => {
     const savedUser = localStorage.getItem('authUser');
     if (savedUser) {
@@ -24,14 +26,14 @@ export function App() {
     setIsChecking(false);
   }, []);
 
-  // Функция входа
+  // Шаг 2: Функция входа (с сохранением)
   const handleLogin = (role: Role, name: string) => {
     const newUser = { id: '1', name, role };
     setUser(newUser);
     localStorage.setItem('authUser', JSON.stringify(newUser));
   };
 
-  // Функция выхода
+  // Шаг 2: Функция выхода (с очисткой)
   const handleLogout = () => {
     setUser(null);
     localStorage.removeItem('authUser');
@@ -41,13 +43,14 @@ export function App() {
     <Routes>
       <Route path="/login" element={<LoginPage onLogin={handleLogin} />} />
       
+      {/* Защита для студента */}
       <Route 
         element={
           <ProtectedRoutes 
-            isAuth={!!user} 
-            isChecking={isChecking} 
+            isAuth={!!user}             // Проверяем, есть ли юзер
+            isChecking={isChecking}     // Ждем, пока загрузится localStorage
             allowedRole="student"
-            userRole={user?.role} 
+            userRole={user?.role}       // Берем роль из юзера
           />
         }
       >
@@ -61,6 +64,7 @@ export function App() {
         </Route>
       </Route>
 
+      {/* Защита для админа */}
       <Route 
         element={
           <ProtectedRoutes 

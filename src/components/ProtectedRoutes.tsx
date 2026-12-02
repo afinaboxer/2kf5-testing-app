@@ -1,5 +1,6 @@
 import { Navigate, Outlet } from 'react-router';
-import { Role } from '../types';
+import type { Role } from '../types';
+
 
 type ProtectedRoutesProps = {
   isAuth: boolean;
