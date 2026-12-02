@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
+import { Role } from '../types';
 import styled from '@emotion/styled';
 
-// Стили для формы
 const LoginWrapper = styled.div`
   display: flex;
   justify-content: center;
@@ -41,45 +41,54 @@ const SubmitButton = styled.button`
   &:hover { background-color: #0b5ed7; }
 `;
 
-export function LoginPage() {
+type LoginPageProps = {
+  onLogin: (role: Role, name: string) => void;
+};
+
+export function LoginPage({ onLogin }: LoginPageProps) {
   const [login, setLogin] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault(); // Предотвращаем перезагрузку страницы
-    // Тут должна быть логика авторизации. Пока просто перекидываем на профиль.
-    if (login && password) {
-      navigate('/student'); 
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+
+    // Имитация базы данных
+    if (login === 'admin' && password === 'admin') {
+      onLogin('admin', 'Администратор');
+      navigate('/admin', { replace: true });
+    } else if (login === 'student' && password === 'student') {
+      onLogin('student', 'Студент');
+      navigate('/student', { replace: true });
     } else {
-      alert('Введите логин и пароль!');
+      setError('Неверный логин или пароль');
     }
   };
 
   return (
     <LoginWrapper>
-      <FormContainer onSubmit={handleLogin}>
+      <FormContainer onSubmit={handleSubmit}>
         <h2 style={{ textAlign: 'center', margin: 0, color: '#111318' }}>Добро пожаловать!</h2>
+        
+        {error && <p style={{ color: 'red', fontSize: '14px', margin: 0 }}>{error}</p>}
         
         <label>Логин</label>
         <Input 
           type="text" 
-          value={login}
-          onChange={(e) => setLogin(e.target.value)}
+          value={login} 
+          onChange={(e) => setLogin(e.target.value)} 
           placeholder="Введите логин"
         />
         
         <label>Пароль</label>
         <Input 
           type="password" 
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
+          value={password} 
+          onChange={(e) => setPassword(e.target.value)} 
           placeholder="Введите пароль"
         />
-        
-        <label style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '14px' }}>
-          <input type="checkbox" /> Запомнить меня
-        </label>
         
         <SubmitButton type="submit">Войти</SubmitButton>
       </FormContainer>

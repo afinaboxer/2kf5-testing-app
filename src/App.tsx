@@ -1,4 +1,5 @@
-import { Route, Routes, Navigate } from 'react-router'; // Убрали BrowserRouter
+import { useState, useEffect } from 'react';
+import { Route, Routes, Navigate } from 'react-router';
 import { AppLayout } from './components/AppLayout';
 import { AdminLayout } from './components/AdminLayout';
 import { ProtectedRoutes } from './components/ProtectedRoutes';
@@ -8,21 +9,49 @@ import { TestPage, TestsPage } from './pages/TestsPage';
 import { ResultPage } from './pages/ResultPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { LoginPage } from './pages/LoginPage';
+import { AuthUser, Role } from './types';
 
 export function App() {
-  const isAuth = true; 
-  const isChecking = false;
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [isChecking, setIsChecking] = useState(true);
+
+  // Восстановление сессии
+  useEffect(() => {
+    const savedUser = localStorage.getItem('authUser');
+    if (savedUser) {
+      setUser(JSON.parse(savedUser));
+    }
+    setIsChecking(false);
+  }, []);
+
+  // Функция входа
+  const handleLogin = (role: Role, name: string) => {
+    const newUser = { id: '1', name, role };
+    setUser(newUser);
+    localStorage.setItem('authUser', JSON.stringify(newUser));
+  };
+
+  // Функция выхода
+  const handleLogout = () => {
+    setUser(null);
+    localStorage.removeItem('authUser');
+  };
 
   return (
     <Routes>
-      <Route path="/login" element={<LoginPage />} />
+      <Route path="/login" element={<LoginPage onLogin={handleLogin} />} />
       
       <Route 
         element={
-          <ProtectedRoutes isAuth={isAuth} isChecking={isChecking} />
+          <ProtectedRoutes 
+            isAuth={!!user} 
+            isChecking={isChecking} 
+            allowedRole="student"
+            userRole={user?.role} 
+          />
         }
       >
-        <Route path="/student" element={<AppLayout />}> 
+        <Route path="/student" element={<AppLayout onLogout={handleLogout} />}> 
           <Route index element={<ProfilePage />} />
           <Route path="tests" element={<TestsPage />} />
           <Route path="tests/:id" element={<TestPage />} />
@@ -34,7 +63,12 @@ export function App() {
 
       <Route 
         element={
-          <ProtectedRoutes isAuth={isAuth} isChecking={isChecking} />
+          <ProtectedRoutes 
+            isAuth={!!user} 
+            isChecking={isChecking} 
+            allowedRole="admin"
+            userRole={user?.role}
+          />
         }
       >
         <Route path="/admin" element={<AdminLayout />}> 
@@ -44,7 +78,7 @@ export function App() {
         </Route>
       </Route>
 
-      <Route path="/" element={<Navigate to="/student" replace />} />
+      <Route path="/" element={<Navigate to="/login" replace />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

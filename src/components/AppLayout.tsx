@@ -8,10 +8,7 @@ const LayoutWrapper = styled.div`
   display: flex;
   min-height: 100vh;
   background-color: #fcfcfc;
-
-  @media (max-width: 600px) {
-    flex-direction: column;
-  }
+  @media (max-width: 600px) { flex-direction: column; }
 `;
 
 const Aside = styled.aside`
@@ -22,7 +19,6 @@ const Aside = styled.aside`
   display: flex;
   flex-direction: column;
   gap: 10px;
-
   @media (max-width: 600px) {
     width: 100%;
     border-right: none;
@@ -59,19 +55,35 @@ const StyledNavLink = styled(NavLink)`
   transition: all 0.2s ease 0s;
   text-decoration: none;
   font-weight: 500;
-
   &.active {
     color: #0e73f6;
     background-color: #e8f2ff;
   }
-  
   &:hover {
     background-color: #f5faff;
     color: #69a9fc;
   }
 `;
 
-export function AppLayout() {
+// Новый стиль для кнопки выхода
+const LogoutButton = styled.button`
+  margin-top: auto; /* Прижимает кнопку к самому низу меню */
+  padding: 10px;
+  background-color: #ffe6e6;
+  color: #d32f2f;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+
+  &:hover {
+    background-color: #ffcccc;
+  }
+`;
+
+// 1. Добавляем пропс onLogout в параметры функции
+export function AppLayout({ onLogout }: { onLogout: () => void }) {
   return (
     <LayoutWrapper>
       <Aside>
@@ -88,6 +100,11 @@ export function AppLayout() {
         <StyledNavLink to="/student/profile">
           <Container><ProfileIcon /> Профиль</Container>
         </StyledNavLink>
+
+        {/* 2. Добавляем кнопку выхода */}
+        <LogoutButton onClick={onLogout}>
+          Выйти
+        </LogoutButton>
       </Aside>
 
       <MainContent>
