@@ -1,41 +1,56 @@
-import { Link, Route, Routes, Navigate } from 'react-router';
+import { BrowserRouter, Route, Routes, Navigate } from 'react-router';
 import { AppLayout } from './components/AppLayout';
 import { AdminLayout } from './components/AdminLayout';
+import { ProtectedRoutes } from './components/ProtectedRoutes'; // Импортируем защиту
 import { AdminMainPage, AdminTestsPage, AdminUsersPage } from './pages/AdminPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { TestPage, TestsPage } from './pages/TestsPage';
-import { NotFoundPage } from './pages/NotFoundPage';
 import { ResultPage } from './pages/ResultPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { LoginPage } from './pages/LoginPage';
 
-function App() {
+export function App() {
+  
+  const isAuth = true; 
+  const isChecking = false;
+
   return (
-    <div>
-      <div style={{ padding: '10px', background: '#eee' }}>
-        <Link to="/student">Студент</Link> | <Link to="/admin">Админ</Link>
-      </div>
-
+    <BrowserRouter>
       <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        
+        <Route 
+          element={
+            <ProtectedRoutes isAuth={isAuth} isChecking={isChecking} />
+          }
+        >
+          <Route path="/student" element={<AppLayout />}> 
+            <Route index element={<ProfilePage />} />
+            <Route path="tests" element={<TestsPage />} />
+            <Route path="tests/:id" element={<TestPage />} />
+            <Route path="tests/:testId/result" element={<ResultPage />} />
+            <Route path="stats" element={<h3>Страница статистики</h3>} />
+            <Route path="profile" element={<ProfilePage />} />
+          </Route>
+        </Route>
+
+        <Route 
+          element={
+            <ProtectedRoutes isAuth={isAuth} isChecking={isChecking} />
+          }
+        >
+          <Route path="/admin" element={<AdminLayout />}> 
+            <Route index element={<AdminMainPage />} />
+            <Route path="tests" element={<AdminTestsPage />} />
+            <Route path="users" element={<AdminUsersPage />} />
+          </Route>
+        </Route>
+
         <Route path="/" element={<Navigate to="/student" replace />} />
-
-        <Route path="/student" element={<AppLayout />}> 
-          <Route index element={<ProfilePage />} />
-          <Route path="tests" element={<TestsPage />} />
-           <Route path="tests/:testId/result" element={<ResultPage />} />
-          <Route path="tests/:id" element={<TestPage />} />
-          <Route path="stats" element={<h3>Страница статистики</h3>} />
-          <Route path="profile" element={<ProfilePage />} />
-        </Route>
-
-        <Route path="/admin" element={<AdminLayout />}> 
-          <Route index element={<AdminMainPage />} />
-          <Route path="tests" element={<AdminTestsPage />} />
-          <Route path="users" element={<AdminUsersPage />} />
-        </Route>
-
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
-    </div>
-  )
+    </BrowserRouter>
+  );
 }
 
 export default App;

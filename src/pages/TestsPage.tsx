@@ -127,7 +127,7 @@ export function TestPage() {
         Описание тестирования длинный текст
       </TestDescription>
 
-      <FinishButton onClick={handleTestFinish}>Завершить тест</FinishButton>
+      <FinishButton onClick={handleTestFinish}>Завершить</FinishButton>
     </section>
   );
 }
