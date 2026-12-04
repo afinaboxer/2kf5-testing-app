@@ -43,9 +43,10 @@ const SubmitButton = styled.button`
 
 type LoginPageProps = {
   onLogin: (role: Role, name: string) => void;
+  setUsername: (name: string) => void; // Добавили пропс
 };
 
-export function LoginPage({ onLogin }: LoginPageProps) {
+export function LoginPage({ onLogin, setUsername }: LoginPageProps) {
   const [login, setLogin] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -55,14 +56,22 @@ export function LoginPage({ onLogin }: LoginPageProps) {
     e.preventDefault();
     setError('');
 
-    // Имитация базы данных
-    if (login === 'admin' && password === 'admin') {
+    const enteredLogin = login.trim().toLowerCase();
+    const enteredPassword = password.trim();
+
+
+    if (enteredLogin === 'admin' && enteredPassword === 'admin') {
+      setUsername('Администратор'); // Передаем имя в контекст
       onLogin('admin', 'Администратор');
       navigate('/admin', { replace: true });
-    } else if (login === 'student' && password === 'student') {
+    } 
+
+    else if (enteredLogin === 'student' && enteredPassword === 'student') {
+      setUsername(enteredLogin); // Передаем логин в контекст
       onLogin('student', 'Студент');
       navigate('/student', { replace: true });
-    } else {
+    } 
+    else {
       setError('Неверный логин или пароль');
     }
   };
