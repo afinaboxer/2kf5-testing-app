@@ -1,8 +1,9 @@
-import { Outlet, NavLink } from 'react-router';
+import { Outlet, NavLink, useNavigate } from 'react-router';
 import styled from '@emotion/styled';
 import { TestIcon } from '../icons/TestIcon';
 import { StatsIcon } from '../icons/StatsIcon';
 import { ProfileIcon } from '../icons/ProfileIcon';
+import { useAuth } from '../context/AuthContext';
 
 const LayoutWrapper = styled.div`
   display: flex;
@@ -65,9 +66,8 @@ const StyledNavLink = styled(NavLink)`
   }
 `;
 
-// Новый стиль для кнопки выхода
 const LogoutButton = styled.button`
-  margin-top: auto; /* Прижимает кнопку к самому низу меню */
+  margin-top: auto;
   padding: 10px;
   background-color: #ffe6e6;
   color: #d32f2f;
@@ -76,14 +76,18 @@ const LogoutButton = styled.button`
   font-weight: bold;
   cursor: pointer;
   transition: 0.2s;
-
-  &:hover {
-    background-color: #ffcccc;
-  }
+  &:hover { background-color: #ffcccc; }
 `;
 
-// 1. Добавляем пропс onLogout в параметры функции
-export function AppLayout({ onLogout }: { onLogout: () => void }) {
+export function AppLayout() {
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login', { replace: true });
+  };
+
   return (
     <LayoutWrapper>
       <Aside>
@@ -101,8 +105,7 @@ export function AppLayout({ onLogout }: { onLogout: () => void }) {
           <Container><ProfileIcon /> Профиль</Container>
         </StyledNavLink>
 
-        {/* 2. Добавляем кнопку выхода */}
-        <LogoutButton onClick={onLogout}>
+        <LogoutButton onClick={handleLogout}>
           Выйти
         </LogoutButton>
       </Aside>

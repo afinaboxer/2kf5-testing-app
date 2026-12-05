@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
+import { useAuth } from '../context/AuthContext';
 import styled from '@emotion/styled';
-import type { Role } from '../types';
 
 const LoginWrapper = styled.div`
   display: flex;
@@ -41,37 +41,27 @@ const SubmitButton = styled.button`
   &:hover { background-color: #0b5ed7; }
 `;
 
-type LoginPageProps = {
-  onLogin: (role: Role, name: string) => void;
-  setUsername: (name: string) => void; // Добавили пропс
-};
-
-export function LoginPage({ onLogin, setUsername }: LoginPageProps) {
-  const [login, setLogin] = useState('');
+export function LoginPage() {
+  const [loginInput, setLoginInput] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  
+  const { login } = useAuth();
   const navigate = useNavigate();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
 
-    const enteredLogin = login.trim().toLowerCase();
-    const enteredPassword = password.trim();
+    const enteredLogin = loginInput.trim().toLowerCase();
 
-
-    if (enteredLogin === 'admin' && enteredPassword === 'admin') {
-      setUsername('Администратор'); // Передаем имя в контекст
-      onLogin('admin', 'Администратор');
+    if (enteredLogin === 'admin' && password === 'admin') {
+      login('admin');
       navigate('/admin', { replace: true });
-    } 
-
-    else if (enteredLogin === 'student' && enteredPassword === 'student') {
-      setUsername(enteredLogin); // Передаем логин в контекст
-      onLogin('student', 'Студент');
+    } else if (enteredLogin === 'student' && password === 'student') {
+      login('student');
       navigate('/student', { replace: true });
-    } 
-    else {
+    } else {
       setError('Неверный логин или пароль');
     }
   };
@@ -86,8 +76,8 @@ export function LoginPage({ onLogin, setUsername }: LoginPageProps) {
         <label>Логин</label>
         <Input 
           type="text" 
-          value={login} 
-          onChange={(e) => setLogin(e.target.value)} 
+          value={loginInput} 
+          onChange={(e) => setLoginInput(e.target.value)} 
           placeholder="Введите логин"
         />
         
