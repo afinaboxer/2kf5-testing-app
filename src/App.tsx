@@ -1,14 +1,14 @@
 import { Route, Routes, Navigate } from 'react-router';
-import { AppLayout } from './components/AppLayout';
 import { AdminLayout } from './components/AdminLayout';
-import { ProtectedRoute } from './components/ProtectedRoute';
 import { AdminMainPage, AdminTestsPage, AdminUsersPage } from './pages/AdminPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { TestPage, TestsPage } from './pages/TestsPage';
 import { ResultPage } from './pages/ResultPage';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { LoginPage } from './pages/LoginPage';
 import { useAuth } from './context/AuthContext';
+import { AppLayout } from './components/AppLayout';
+import { LoginPage } from './pages/LoginPage';
+import { ProtectedRoute } from './components/ProtectedRoute';
 
 export function App() {
   const { role } = useAuth();

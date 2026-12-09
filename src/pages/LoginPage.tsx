@@ -44,6 +44,7 @@ const SubmitButton = styled.button`
 export function LoginPage() {
   const [loginInput, setLoginInput] = useState('');
   const [password, setPassword] = useState('');
+  const [rememberMe, setRememberMe] = useState(true); 
   const [error, setError] = useState('');
   
   const { login } = useAuth();
@@ -56,10 +57,10 @@ export function LoginPage() {
     const enteredLogin = loginInput.trim().toLowerCase();
 
     if (enteredLogin === 'admin' && password === 'admin') {
-      login('admin');
+      login('admin', rememberMe);
       navigate('/admin', { replace: true });
     } else if (enteredLogin === 'student' && password === 'student') {
-      login('student');
+      login('student', rememberMe);
       navigate('/student', { replace: true });
     } else {
       setError('Неверный логин или пароль');
@@ -88,6 +89,15 @@ export function LoginPage() {
           onChange={(e) => setPassword(e.target.value)} 
           placeholder="Введите пароль"
         />
+
+        <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', cursor: 'pointer', color: '#555' }}>
+          <input 
+            type="checkbox" 
+            checked={rememberMe} 
+            onChange={(e) => setRememberMe(e.target.checked)} 
+          /> 
+          Запомнить меня
+        </label>
         
         <SubmitButton type="submit">Войти</SubmitButton>
       </FormContainer>
