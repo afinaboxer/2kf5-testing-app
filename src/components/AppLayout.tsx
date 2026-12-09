@@ -4,26 +4,33 @@ import { TestIcon } from '../icons/TestIcon';
 import { StatsIcon } from '../icons/StatsIcon';
 import { ProfileIcon } from '../icons/ProfileIcon';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 
-const LayoutWrapper = styled.div`
+
+const LayoutWrapper = styled.div<{ isDark: boolean }>`
   display: flex;
   min-height: 100vh;
-  background-color: #fcfcfc;
+  background-color: ${({ isDark }) => (isDark ? '#1a1a1a' : '#fcfcfc')};
+  color: ${({ isDark }) => (isDark ? '#ffffff' : '#111318')};
+  transition: background-color 0.3s, color 0.3s;
+
   @media (max-width: 600px) { flex-direction: column; }
 `;
 
-const Aside = styled.aside`
+const Aside = styled.aside<{ isDark: boolean }>`
   width: 250px;
-  background-color: #ffffff;
+  background-color: ${({ isDark }) => (isDark ? '#2d2d2d' : '#ffffff')};
   padding: 20px;
-  border-right: 1px solid #e0e0e0;
+  border-right: 1px solid ${({ isDark }) => (isDark ? '#444' : '#e0e0e0')};
   display: flex;
   flex-direction: column;
   gap: 10px;
+  transition: background-color 0.3s, border-color 0.3s;
+
   @media (max-width: 600px) {
     width: 100%;
     border-right: none;
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid ${({ isDark }) => (isDark ? '#444' : '#e0e0e0')};
   }
 `;
 
@@ -32,8 +39,8 @@ const MainContent = styled.main`
   padding: 40px;
 `;
 
-const Logo = styled.h2`
-  color: #0e73f6;
+const Logo = styled.h2<{ isDark: boolean }>`
+  color: ${({ isDark }) => (isDark ? '#69a9fc' : '#0e73f6')};
   font-size: 24px;
   font-weight: 700;
   font-style: italic;
@@ -49,39 +56,61 @@ const Container = styled.div`
   padding: 10px;
 `;
 
-const StyledNavLink = styled(NavLink)`
-  color: #111318;
+const StyledNavLink = styled(NavLink)<{ isDark: boolean }>`
+  color: ${({ isDark }) => (isDark ? '#ccc' : '#111318')};
   padding: 10px;
   border-radius: 10px;
   transition: all 0.2s ease 0s;
   text-decoration: none;
   font-weight: 500;
+
   &.active {
-    color: #0e73f6;
-    background-color: #e8f2ff;
+    color: ${({ isDark }) => (isDark ? '#69a9fc' : '#0e73f6')};
+    background-color: ${({ isDark }) => (isDark ? '#1e3a5f' : '#e8f2ff')};
   }
   &:hover {
-    background-color: #f5faff;
-    color: #69a9fc;
+    background-color: ${({ isDark }) => (isDark ? '#3d3d3d' : '#f5faff')};
+    color: ${({ isDark }) => (isDark ? '#fff' : '#69a9fc')};
   }
 `;
 
-const LogoutButton = styled.button`
+const ThemeToggleButton = styled.button<{ isDark: boolean }>`
   margin-top: auto;
   padding: 10px;
-  background-color: #ffe6e6;
-  color: #d32f2f;
+  background-color: ${({ isDark }) => (isDark ? '#3d3d3d' : '#f4f4f4')};
+  color: ${({ isDark }) => (isDark ? '#fff' : '#111')};
+  border: 1px solid ${({ isDark }) => (isDark ? '#555' : '#ddd')};
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-bottom: 10px;
+  transition: 0.2s;
+
+  &:hover { opacity: 0.8; }
+`;
+
+const LogoutButton = styled.button<{ isDark: boolean }>`
+  padding: 10px;
+  background-color: ${({ isDark }) => (isDark ? '#4a1c1c' : '#ffe6e6')};
+  color: ${({ isDark }) => (isDark ? '#ff9999' : '#d32f2f')};
   border: none;
   border-radius: 10px;
   font-weight: bold;
   cursor: pointer;
   transition: 0.2s;
-  &:hover { background-color: #ffcccc; }
+
+  &:hover {
+    background-color: ${({ isDark }) => (isDark ? '#6b2424' : '#ffcccc')};
+  }
 `;
+
 
 export function AppLayout() {
   const { logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
+
+  const isDark = theme === 'dark';
 
   const handleLogout = () => {
     logout();
@@ -89,23 +118,27 @@ export function AppLayout() {
   };
 
   return (
-    <LayoutWrapper>
-      <Aside>
-        <Logo>ПАЗЛ & [КОД]</Logo>
+    <LayoutWrapper isDark={isDark}>
+      <Aside isDark={isDark}>
+        <Logo isDark={isDark}>ПАЗЛ & [КОД]</Logo>
         
-        <StyledNavLink to="/student/tests">
+        <StyledNavLink to="/student/tests" isDark={isDark}>
           <Container><TestIcon /> Тестирования</Container>
         </StyledNavLink>
 
-        <StyledNavLink to="/student/stats">
+        <StyledNavLink to="/student/stats" isDark={isDark}>
           <Container><StatsIcon /> Статистика</Container>
         </StyledNavLink>
 
-        <StyledNavLink to="/student/profile">
+        <StyledNavLink to="/student/profile" isDark={isDark}>
           <Container><ProfileIcon /> Профиль</Container>
         </StyledNavLink>
 
-        <LogoutButton onClick={handleLogout}>
+        <ThemeToggleButton onClick={toggleTheme} isDark={isDark}>
+          {isDark ? '☀️ Светлая тема' : '🌙 Темная тема'}
+        </ThemeToggleButton>
+
+        <LogoutButton onClick={handleLogout} isDark={isDark}>
           Выйти
         </LogoutButton>
       </Aside>

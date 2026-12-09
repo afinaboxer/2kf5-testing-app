@@ -9,6 +9,7 @@ import { useAuth } from './context/AuthContext';
 import { AppLayout } from './components/AppLayout';
 import { LoginPage } from './pages/LoginPage';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { TestPage } from './pages/TestPage';
 
 export function App() {
   const { role } = useAuth();
