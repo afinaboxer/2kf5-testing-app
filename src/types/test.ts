@@ -1,4 +1,7 @@
-interface TestType {
+export interface TestType {
+    id: number;
+    title: string;
+    description: string;
     attempts: number;
     score: number;
     maxScore: number;

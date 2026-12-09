@@ -2,7 +2,7 @@ import { Route, Routes, Navigate } from 'react-router';
 import { AdminLayout } from './components/AdminLayout';
 import { AdminMainPage, AdminTestsPage, AdminUsersPage } from './pages/AdminPage';
 import { ProfilePage } from './pages/ProfilePage';
-import { TestPage, TestsPage } from './pages/TestsPage';
+import { TestsPage } from './pages/TestsPage';
 import { ResultPage } from './pages/ResultPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { useAuth } from './context/AuthContext';
