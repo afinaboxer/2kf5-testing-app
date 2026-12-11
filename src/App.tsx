@@ -1,15 +1,15 @@
 import { Route, Routes, Navigate } from 'react-router';
+import { AppLayout } from './components/AppLayout';
 import { AdminLayout } from './components/AdminLayout';
+import { ProtectedRoute } from './components/ProtectedRoute';
 import { AdminMainPage, AdminTestsPage, AdminUsersPage } from './pages/AdminPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { TestsPage } from './pages/TestsPage';
+import { TestRunPage } from './pages/TestRunPage'; // ВОТ ОН, НОВЫЙ ИМПОРТ
 import { ResultPage } from './pages/ResultPage';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { useAuth } from './context/AuthContext';
-import { AppLayout } from './components/AppLayout';
 import { LoginPage } from './pages/LoginPage';
-import { ProtectedRoute } from './components/ProtectedRoute';
-import { TestPage } from './pages/TestPage';
+import { useAuth } from './context/AuthContext';
 
 export function App() {
   const { role } = useAuth();
@@ -22,7 +22,10 @@ export function App() {
         <Route path="/student" element={<AppLayout />}> 
           <Route index element={<ProfilePage />} />
           <Route path="tests" element={<TestsPage />} />
-          <Route path="tests/:id" element={<TestPage />} />
+          
+          {/* ВОТ ЗДЕСЬ МЕНЯЕМ TestPage НА TestRunPage */}
+          <Route path="tests/:id" element={<TestRunPage />} />
+          
           <Route path="tests/:testId/result" element={<ResultPage />} />
           <Route path="stats" element={<h3>Страница статистики</h3>} />
           <Route path="profile" element={<ProfilePage />} />
