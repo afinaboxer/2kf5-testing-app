@@ -1,7 +1,5 @@
 import styled from '@emotion/styled';
-import { QuestionList } from './QuestionList';
-import { Question } from '../../data/testRun';
-
+import type { Question } from '../../data/testRun';
 const FormContainer = styled.div`
   max-width: 900px;
   width: 100%;

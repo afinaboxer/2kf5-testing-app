@@ -1,6 +1,7 @@
 import styled from '@emotion/styled';
 import { useTheme } from '../../context/ThemeContext';
-import { Question } from '../../data/testRun';
+import type { Question } from '../../data/testRun';
+
 
 const Card = styled.div<{ isDark: boolean }>`
   border: 1px solid ${({ isDark }) => (isDark ? '#444' : '#e0e0e0')};
