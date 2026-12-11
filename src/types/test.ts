@@ -15,5 +15,5 @@ export interface TestType {
   tags: string;
   date: string;
   deadline: string;
-  status: TestStatus; 
+  status: TestStatus;
 }
